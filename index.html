@@ -29,7 +29,6 @@
 
     *{ box-sizing:border-box; }
 
-    /* 重要：白い裏が出ないように背景色をhtml側にも固定 */
     html, body{
       height: 100%;
       background-color: var(--bg0);
@@ -43,15 +42,10 @@
                   radial-gradient(1000px 800px at 85% 20%, rgba(255,42,42,0.18), transparent 55%),
                   radial-gradient(900px 700px at 55% 95%, rgba(255,43,214,0.12), transparent 55%),
                   linear-gradient(180deg, var(--bg0), var(--bg1));
-
-      /* 重要：ページ本体はスクロールさせない（=バウンスで裏が出にくい） */
       overflow: hidden;
-
-      /* 対応ブラウザではオーバースクロールも抑制 */
       overscroll-behavior: none;
     }
 
-    /* 背景は固定 */
     .bg{
       position:fixed;
       inset:0;
@@ -78,14 +72,11 @@
       mix-blend-mode: overlay;
     }
 
-    /* 重要：スクロールはこの中だけ（ボタン部分が動く） */
     .scrollArea{
-      height: 100svh;               /* iOSのアドレスバー込みでも安定 */
+      height: 100svh;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;  /* 端での伝播を抑える（効く環境向け） */
-
-      /* iPhoneの下のホームバー分 */
+      overscroll-behavior: contain;
       padding-bottom: env(safe-area-inset-bottom);
     }
 
@@ -106,7 +97,6 @@
       overflow: hidden;
     }
 
-    /* iOSっぽい「湾曲した光」 */
     .glass::before{
       content:"";
       position:absolute;
@@ -119,7 +109,6 @@
       pointer-events:none;
     }
 
-    /* うっすら色の縁取り */
     .glass::after{
       content:"";
       position:absolute;
@@ -249,7 +238,6 @@
       font-size: 12px;
     }
 
-    /* スマホ最適化 */
     @media (max-width: 720px){
       .grid{ grid-template-columns: 1fr; }
       .wrap{ padding: 14px 12px 36px; }
@@ -257,7 +245,6 @@
       .btn{ min-height: 56px; }
     }
 
-    /* さらに小さい端末 */
     @media (max-width: 380px){
       .avatar{ width: 56px; height:56px; border-radius: 16px; }
       .label{ font-size: 13px; }
@@ -273,7 +260,6 @@
     <div class="grain"></div>
   </div>
 
-  <!-- スクロールはこの中だけ -->
   <div class="scrollArea" role="document">
     <main class="wrap">
       <header class="hero glass">
@@ -292,6 +278,15 @@
             <img class="icon" src="https://www.google.com/s2/favicons?domain=discord.com&sz=64" alt="" />
           </span>
           <span class="label">Discord @大木 / Passent</span>
+          <span class="chev" aria-hidden="true">›</span>
+        </a>
+
+        <!-- ✅ 追加：RedNote（Discordの下） -->
+        <a class="btn glass" href="https://www.xiaohongshu.com/user/profile/6964c3710000000026003f31?xsec_token=YBDMM519iiyRuc4v9DEjS7DtPCIpgdfsD-7PHKIQKDbjo=&xsec_source=app_share&xhsshare=CopyLink&shareRedId=OD84NEY4Ozo2NzUyOTgwNjg5OTc3Szk6&apptime=1770733896&share_id=ec7904ff0f9d48869f9ed752d111352c" target="_blank" rel="noopener noreferrer">
+          <span class="iconBox" aria-hidden="true">
+            <img class="icon" src="https://www.google.com/s2/favicons?domain=xiaohongshu.com&sz=64" alt="" />
+          </span>
+          <span class="label">RedNote (小红书)</span>
           <span class="chev" aria-hidden="true">›</span>
         </a>
 
