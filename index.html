@@ -16,44 +16,53 @@
 *{box-sizing:border-box;min-width:0}
 html{background:var(--night)}
 body{margin:0;color:var(--ink);font:16px/1.5 "M PLUS 1","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;background:linear-gradient(165deg,#0b0834 0%,var(--night) 35%,var(--blue) 100%);min-height:100svh}
-main{position:relative;min-height:100svh;overflow:hidden;display:grid;grid-template-rows:auto 40svh auto auto;padding:20px max(16px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:var(--m);mask-image:var(--m);--m:linear-gradient(rgba(0,0,0,.2) 90px,#000 110px,#000 calc(96px + 40svh),rgba(0,0,0,.2) calc(116px + 40svh))}
+main{position:relative;height:100svh;min-height:600px;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:max(18px,env(safe-area-inset-top)) 0 calc(10px + env(safe-area-inset-bottom))}
+#scene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(rgba(0,0,0,.25) 70px,#000 130px);mask-image:linear-gradient(rgba(0,0,0,.25) 70px,#000 130px)}
 header,nav,footer,.stage{position:relative}
-header{display:flex;align-items:center;gap:16px}
-header img{width:76px;height:76px;border-radius:20px;object-fit:cover;display:block}
-h1{margin:0;font-size:clamp(26px,2.8vw,34px);white-space:nowrap;font-weight:800;line-height:1.1;letter-spacing:-.02em}
+header{display:flex;align-items:center;gap:16px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header img{width:64px;height:64px;border-radius:18px;object-fit:cover;display:block}
+h1{margin:0;font-size:clamp(24px,2.8vw,34px);white-space:nowrap;font-weight:800;line-height:1.1;letter-spacing:-.02em}
 .stage{touch-action:pan-y;cursor:grab;user-select:none}
 .stage:active{cursor:grabbing}
 .stage.hit{cursor:pointer}
-nav{display:grid;gap:12px}
-nav a{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:44px minmax(0,1fr) 20px;align-items:center;gap:16px;padding:8px 18px 8px 16px;min-height:60px;border-radius:14px;color:inherit;text-decoration:none;background:#211a6b;border:1px solid rgba(255,255,255,.14);border-bottom:4px solid var(--c);transition:transform .2s,border-color .2s}
-nav a::before{content:"";position:absolute;inset:-1px -1px -4px;z-index:-1;background:var(--h);transform:translateX(-112%) skewX(-14deg);transform-origin:0 100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-nav a:hover,nav a:focus-visible,nav a.on{transform:translateX(8px)}
-nav a:hover::before,nav a:focus-visible::before,nav a.on::before{transform:none}
-nav a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-nav a:active{transform:translate(8px,3px)}
-.ic{display:grid;place-items:center;transition:transform .35s cubic-bezier(.2,1.6,.4,1)}
-.ic svg{width:34px;height:34px;display:block}
-a[href*=xiaohongshu] svg:not(.go){width:48px;height:48px;margin:-7px}
-a:hover .ic,a:focus-visible .ic,a.on .ic{transform:scale(1.14) rotate(-8deg)}
-a:hover .ic path,a:focus-visible .ic path,a.on .ic path{fill:#fff}
-.go{width:20px;height:20px;fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
-a:hover .go,a:focus-visible .go,a.on .go{stroke:#fff;transform:translate(3px,-3px)}
-b{display:block;font-weight:800;line-height:1.3}
+nav{--cw:min(300px,74vw)}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:14px calc(50% - var(--cw) / 2) 16px;cursor:grab}
+.track::-webkit-scrollbar{display:none}
+.track.drag{scroll-snap-type:none;cursor:grabbing}
+.track a{flex:0 0 var(--cw);scroll-snap-align:center;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:52px minmax(0,1fr) 22px;align-items:center;gap:14px;padding:14px 16px;min-height:84px;border-radius:18px;color:inherit;text-decoration:none;background:#211a6b;border:1px solid rgba(255,255,255,.14);border-bottom:4px solid var(--c);opacity:.55;transform:scale(.88);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s;-webkit-user-drag:none;user-select:none}
+.track a::before{content:"";position:absolute;inset:-1px -1px -4px;z-index:-1;background:var(--h);transform:translateX(-112%) skewX(-14deg);transform-origin:0 100%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.track a.on{opacity:1;transform:none}
+.track a.on::before{transform:none}
+.track a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.track a.on:active{transform:translateY(3px)}
+.ic{display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+.ic svg{width:42px;height:42px;display:block}
+a[href*=xiaohongshu] svg:not(.go){width:56px;height:56px;margin:-7px}
+a.on .ic{transform:scale(1.1) rotate(-8deg)}
+a.on .ic path{fill:#fff}
+.go{width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+a.on .go{stroke:#fff}
+a.on:hover .go{transform:translate(3px,-3px)}
+b{display:block;font-size:18px;font-weight:800;line-height:1.3}
 small{display:block;color:var(--soft);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
-a:hover small,a:focus-visible small,a.on small{color:#fff}
-footer{padding:16px 8px 0;color:var(--soft);font-size:13px}
+a.on small{color:#fff}
+.arrow{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(16,11,69,.75);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,opacity .2s}
+.arrow:hover{background:rgba(255,255,255,.18)}
+.arrow:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.arrow:disabled{opacity:.25;cursor:default}
+.arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:18px}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);transition:width .3s,background .3s}
+.dots i.on{width:22px;background:#fff}
+footer{padding-top:10px;color:var(--soft);font-size:12px;text-align:center}
 .no3d .stage{display:none}
-.no3d main{grid-template-rows:auto auto auto;align-content:center;gap:20px}
+.no3d main{grid-template-rows:auto 1fr auto 1fr}
+.no3d nav{align-self:center}
 @media(min-width:740px){
-main{grid-template-columns:minmax(300px,380px) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:24px;padding-left:max(4vw,24px);padding-right:24px}
-#scene{--m:linear-gradient(90deg,rgba(0,0,0,.2) calc(max(4vw,24px) + 370px),#000 calc(max(4vw,24px) + 400px))}
-header{grid-area:2/1;margin-bottom:20px}
-nav{grid-area:3/1}
-footer{grid-area:4/1}
-.stage{grid-area:1/2/6/3}
-header img{width:88px;height:88px;border-radius:24px}
-.no3d main{grid-template-columns:minmax(0,440px);grid-template-rows:1fr auto auto auto 1fr;justify-content:center;gap:0}
+nav{--cw:330px}
+header{padding-left:max(4vw,24px)}
+header img{width:76px;height:76px;border-radius:22px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -69,6 +78,7 @@ header img{width:88px;height:88px;border-radius:24px}
 </header>
 <div class="stage" aria-hidden="true"></div>
 <nav aria-label="リンク一覧">
+<div class="track">
 <a href="https://discord.com/users/1062279074283782164" target="_blank" rel="noopener noreferrer" style="--c:#7d8bff;--h:#4450d8"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#7d8bff" fill-rule="evenodd" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span><span><b>Discord</b><small>@大木 / Passent</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 <a href="https://www.xiaohongshu.com/user/profile/6964c3710000000026003f31?xsec_token=YBDMM519iiyRuc4v9DEjS7DtPCIpgdfsD-7PHKIQKDbjo=&amp;xsec_source=app_share&amp;xhsshare=CopyLink&amp;shareRedId=OD84NEY4Ozo2NzUyOTgwNjg5OTc3Szk6&amp;apptime=1770733896&amp;share_id=ec7904ff0f9d48869f9ed752d111352c" target="_blank" rel="noopener noreferrer" style="--c:#ff3a55;--h:#c9142f"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#ff3a55" fill-rule="evenodd" d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972.794.794 0 0 0-.884-.618.795.795 0 0 0-.692.794c0 .101-.002.666.001.777zm-11.509 4.808c-.203.001-1.353.004-1.685.003a2.528 2.528 0 0 1-.766-.126.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124.66.01 1.32.002 1.981 0 .01 0 .02-.006.023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01a.834.834 0 0 0-.01.08c-.027.397-.038.495-.234 3.06-.012.24-.034.389-.135.607-.026.057-.033.042.003.112.046.092.681 1.523.787 1.74.008.015.011.02.017.02.008 0 .033-.026.047-.044.147-.187.268-.391.371-.606.306-.635.44-1.325.486-1.706.014-.11.021-.22.03-.33l.204-2.616.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.427 1.427 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.443.443 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293c.076.982.153 1.964.233 2.946.05.4.186 1.085.487 1.706.103.215.223.419.37.606.015.018.037.051.048.049.02-.003.742-1.642.804-1.765.036-.07.03-.055.003-.112zm3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56c-.01 0-.02.006-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.534.534 0 0 0-.02.191.46.46 0 0 0 .23.378.981.981 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.53.53 0 0 0-.023.172.465.465 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001c.01 0 .02-.006.023-.015l.575-1.28a.025.025 0 0 0-.024-.035zm-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829 0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047.001.037.465 1.064.555 1.263.01.02.03.033.051.033.157.003.767.009.938-.014.153-.02.3-.06.438-.132.3-.156.49-.419.595-.765.052-.172.075-.353.075-.533.002-2.33 0-4.66-.007-6.991a.032.032 0 0 0-.032-.032zm11.784 6.896c0-.014-.01-.021-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084-.37 0-1.11-.002-1.304 0-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036c.006.01.013.008.058.008 1.748.003 3.495.002 5.243.002.03-.001.034-.006.035-.033v-1.539zm4.177-3.43c0 .013-.007.023-.02.024-.346.006-.692.004-1.037.004-.014-.002-.022-.01-.022-.024-.005-.434-.007-.869-.01-1.303 0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015.093.025.16.107.165.204.006.431.002 1.153.001 1.153zm2.67.244a1.953 1.953 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21c0-.132-.007-.263-.025-.394a1.823 1.823 0 0 0-.153-.53 1.533 1.533 0 0 0-.677-.71 2.167 2.167 0 0 0-1-.258c-.153-.003-.567 0-.72 0-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007c-.006.006-.008.012-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128V11.19s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003c.098 0 .191.02.28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185 0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033.184.437.374.871.57 1.303a.045.045 0 0 0 .04.026c.17.005.34.002.51.003.15-.002.517.004.666-.01a2.03 2.03 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981c0-.128-.01-.254-.034-.38 0 .078-.029-.641-.724-.998z"/></svg></span><span><b>RedNote</b><small>小红书</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 <a href="https://www.instagram.com/ta1boku_" target="_blank" rel="noopener noreferrer" style="--c:#ff4f9a;--h:linear-gradient(100deg,#7b2fb5,#c8246b 60%,#c4500f)"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="url(#ig)" fill-rule="evenodd" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span><b>Instagram</b><small>@ta1boku_</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
@@ -76,14 +86,69 @@ header img{width:88px;height:88px;border-radius:24px}
 <a href="https://line.me/ti/p/8dDJb7WNhv" target="_blank" rel="noopener noreferrer" style="--c:#06c755;--h:#04783a"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#06c755" fill-rule="evenodd" d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg></span><span><b>LINE</b><small>友だち追加リンク</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 <a href="https://secret-chat-tau.vercel.app" target="_blank" rel="noopener noreferrer" style="--c:#b57bff;--h:#7429c9"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#b57bff" fill-rule="evenodd" d="M6 10V7a6 6 0 0 1 12 0v3h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zM9 10h6V7a3 3 0 0 0-6 0zM12 14a2 2 0 0 0-1 3.730V20h2v-2.270A2 2 0 0 0 12 14z"/></svg></span><span><b>Secret Chat</b><small>Web P2P通話・チャットサイト</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
 <a href="https://file-share-gold.vercel.app" target="_blank" rel="noopener noreferrer" style="--c:#ff7a2b;--h:#b8430a"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#ff7a2b" fill-rule="evenodd" d="M13 1c1 5 7 7 7 14a8 8 0 0 1-16 0c0-3 1.500-5 3-6.500.3 2 1 3 2 3.500C9 8 10 4 13 1zM12 12.500l-3.500 4H11v3.500h2v-3.500h2.500z"/></svg></span><span><b>Share Fire</b><small>P2Pファイル共有サイト</small></span><svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="ctrl">
+<button class="arrow prev" type="button" aria-label="前のアプリ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="dots" aria-hidden="true"></div>
+<button class="arrow next" type="button" aria-label="次のアプリ"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
 </nav>
 <footer>taiboku_passent all right reserved</footer>
 </main>
 <script type="module">
 const $ = s => document.querySelector(s);
-const links = [...document.querySelectorAll('nav a')];
+const links = [...document.querySelectorAll('.track a')];
 const stage = $('.stage'), canvas = $('#scene');
 const still = matchMedia('(prefers-reduced-motion:reduce)');
+
+// カルーセル: 中央のカードが選択中。P は小数の位置(島のロゴの回転に使う)
+const track = $('.track'), dots = $('.dots'), prevB = $('.prev'), nextB = $('.next');
+dots.innerHTML = links.map(() => '<i></i>').join('');
+let P = 0, sel = -1, onMove = () => {};
+const step = () => links[1].offsetLeft - links[0].offsetLeft;
+function go(i, smooth = true) {
+  i = Math.max(0, Math.min(links.length - 1, i));
+  track.scrollTo({ left: i * step(), behavior: smooth && !still.matches ? 'smooth' : 'auto' });
+}
+function sync() {
+  P = Math.max(0, Math.min(links.length - 1, track.scrollLeft / step()));
+  const i = Math.round(P);
+  if (i !== sel) {
+    sel = i;
+    links.forEach((a, k) => { a.classList.toggle('on', k === i); a.tabIndex = k === i ? 0 : -1; });
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    prevB.disabled = i === 0; nextB.disabled = i === links.length - 1;
+  }
+  onMove();
+}
+track.addEventListener('scroll', sync, { passive: true });
+addEventListener('resize', () => go(sel, false));
+prevB.addEventListener('click', () => go(sel - 1));
+nextB.addEventListener('click', () => go(sel + 1));
+track.addEventListener('keydown', e => {
+  const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (k) { e.preventDefault(); go(sel + k); links[Math.max(0, Math.min(links.length - 1, sel + k))].focus({ preventScroll: true }); }
+});
+// 横にずらす(マウスでのドラッグと、島のドラッグで共通)
+let scrub = null;
+function scrubStart() { scrub = { far: 0 }; track.classList.add('drag'); }
+function scrubBy(dx) { if (!scrub) return; scrub.far += Math.abs(dx); track.scrollLeft -= dx; }
+function scrubEnd() { if (!scrub) return false; const moved = scrub.far > 6; scrub = null; track.classList.remove('drag'); go(Math.round(P)); return moved; }
+let blockClick = false;
+// 押した瞬間はつかまない(クリックをリンクに届けるため)。少し動いたらつかむ
+track.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; scrubStart(); scrub.mouse = e.pointerId; });
+track.addEventListener('pointermove', e => {
+  if (!scrub || scrub.mouse === undefined) return;
+  scrubBy(e.movementX);
+  if (scrub.far > 4 && !scrub.cap) { scrub.cap = true; track.setPointerCapture(scrub.mouse); }
+});
+addEventListener('pointerup', () => { if (scrub && scrub.mouse !== undefined) blockClick = scrubEnd(); });
+links.forEach((a, i) => {
+  a.draggable = false;
+  // 横のカードをタップしたら選ぶだけ。中央のカードをタップしたら開く
+  a.addEventListener('click', e => { if (blockClick || i !== sel) { e.preventDefault(); if (!blockClick) go(i); } blockClick = false; });
+});
+sync();
 
 async function start() {
   const [T, { SVGLoader }, { RoomEnvironment }] = await Promise.all([import('three'), import('three/addons/loaders/SVGLoader.js'), import('three/addons/environments/RoomEnvironment.js')]);
@@ -327,7 +392,7 @@ async function start() {
     const face = new T.MeshStandardMaterial({ color: col, map, roughness: .3, emissive: col, emissiveMap: map, emissiveIntensity: .4 });
     const side = new T.MeshStandardMaterial({ color: col.clone().multiplyScalar(.5), map, roughness: .4, metalness: .2 });
     const o = new T.Group(); o.add(new T.Mesh(g, [face, side]));
-    const h = new T.Mesh(new T.BoxGeometry(b.x * k + .15, b.y * k + .15, .5), hitMat); h.userData.i = i; o.add(h);
+    const h = new T.Mesh(new T.BoxGeometry(b.x * k + .15, b.y * k + .15, b.x * k + .15), hitMat); h.userData.i = i; o.add(h);
     ring.add(o); return o;
   });
 
@@ -347,7 +412,7 @@ async function start() {
   const bright = points(60, 9, 0xffe27a, sky);
   const flies = points(34, 8, 0xffe27a, () => [(rnd() - .5) * 8, rnd() * 5 - 1, (rnd() - .5) * 6]);
 
-  let spin = 0, active = -1, fromList = false, drag = null, mx = 0, my = 0, t = 0, last = 0, raf = 0;
+  let spin = Math.PI / 2, drag = null, mx = 0, my = 0, t = 0, last = 0, raf = 0;
   function layout() {
     const W = canvas.clientWidth, H = canvas.clientHeight, c = canvas.getBoundingClientRect(), s = stage.getBoundingClientRect();
     if (!W || !H || !s.width) return;
@@ -362,17 +427,14 @@ async function start() {
     const dt = Math.min((now - last) / 1000, .05); last = now;
     const calm = still.matches, ease = calm ? 1 : 1 - Math.exp(-dt * 6);
     if (!calm) t += dt;
-    const n = logos.length;
-    if (active >= 0 && fromList) {
-      const d = Math.PI / 2 - active / n * Math.PI * 2 - spin;
-      spin += Math.atan2(Math.sin(d), Math.cos(d)) * ease;
-    } else if (active < 0 && !drag && !calm) spin += dt * .16;
+    const n = logos.length, active = sel;
+    spin += (Math.PI / 2 - P / n * Math.PI * 2 - spin) * ease;
     logos.forEach((m, i) => {
       const a = i / n * Math.PI * 2 + spin, on = i === active;
       m.position.set(Math.cos(a) * 4.75, Math.sin(t * 1.5 + i * 1.7) * .24 + (on ? .35 : 0), Math.sin(a) * 4.75);
       m.scale.setScalar(m.scale.x + ((on ? 1.45 : 1) - m.scale.x) * ease);
-      const ry = on ? 0 : Math.sin(t * .9 + i) * .6, rz = on ? 0 : Math.sin(t * .8 + i * 2) * .1;
-      m.rotation.y += (ry - m.rotation.y) * ease; m.rotation.z += (rz - m.rotation.z) * ease;
+      if (on) { const r = m.rotation.y, home = Math.round(r / (Math.PI * 2)) * Math.PI * 2; m.rotation.y += (home - r) * ease; }
+      else if (!calm) m.rotation.y += dt * (1.5 + i % 3 * .25);
       m.rotation.x = -.12;
     });
     caps.forEach((c, i) => { const k = Math.sin(t * 1.8 + i * 1.3) * .04; c.scale.set(1 + k, 1 - k, 1 + k); });
@@ -388,12 +450,6 @@ async function start() {
     if (!calm) kick();
   }
   function kick() { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); }
-  function pick(i, list) {
-    if (i === active && list === fromList) return;
-    active = i; fromList = list;
-    links.forEach((a, k) => a.classList.toggle('on', k === i));
-    kick();
-  }
   const ray = new T.Raycaster();
   function hit(e) {
     const c = canvas.getBoundingClientRect();
@@ -402,26 +458,21 @@ async function start() {
     return h && h.object.userData.i !== undefined ? h.object.userData.i : -1;
   }
 
-  links.forEach((a, i) => {
-    a.addEventListener('pointerenter', () => pick(i, true));
-    a.addEventListener('pointerleave', () => pick(-1, false));
-    a.addEventListener('focus', () => pick(i, true));
-    a.addEventListener('blur', () => pick(-1, false));
-  });
+  onMove = kick;
+  logos.forEach((m, i) => { m.rotation.y = i * 1.3; });
   addEventListener('pointermove', e => {
     if (e.pointerType === 'mouse') { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; if (still.matches) mx = my = 0; }
   });
-  stage.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, far: 0, i: hit(e) }; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointerdown', e => { if (e.button) return; drag = { x: e.clientX, far: 0, i: hit(e) }; stage.setPointerCapture(e.pointerId); scrubStart(); });
   stage.addEventListener('pointermove', e => {
-    if (drag) {
-      spin -= (e.clientX - drag.x) * .007; drag.far += Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y);
-      drag.x = e.clientX; drag.y = e.clientY; kick();
-      if (drag.far > 8) pick(-1, false);
-    } else { const i = hit(e); stage.classList.toggle('hit', i >= 0); pick(i, false); }
+    if (drag) { const dx = e.clientX - drag.x; drag.x = e.clientX; drag.far += Math.abs(dx); scrubBy(dx * step() / 110); }
+    else stage.classList.toggle('hit', hit(e) >= 0);
   });
-  stage.addEventListener('pointerup', () => { const d = drag; drag = null; if (d && d.far <= 8 && d.i >= 0) links[d.i].click(); });
-  stage.addEventListener('pointercancel', () => { drag = null; });
-  stage.addEventListener('pointerleave', () => { if (!drag) pick(-1, false); });
+  stage.addEventListener('pointerup', () => {
+    const d = drag; drag = null; scrubEnd();
+    if (d && d.far <= 8 && d.i >= 0) { if (d.i === sel) links[d.i].click(); else go(d.i); }   // 正面のロゴは開く、ほかは選ぶ
+  });
+  stage.addEventListener('pointercancel', () => { drag = null; scrubEnd(); });
   document.addEventListener('visibilitychange', kick);
   still.addEventListener('change', kick);
   const ro = new ResizeObserver(layout); ro.observe(canvas); ro.observe(stage);
